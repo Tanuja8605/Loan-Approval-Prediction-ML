@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loan Approval Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="logo">🏦</div>
+            <h1>Loan Approval Prediction</h1>
+            <p>Smart Loan Eligibility Assessment System</p>
+        </div>
+
+        <div class="form-container">
+
+            <h2>Applicant Information</h2>
+            <p class="subtitle">Enter your details to check loan eligibility.</p>
+
+            <form action="/predict" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select name="Gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Marital Status</label>
+                        <select name="Married" required>
+                            <option value="">Select Status</option>
+                            <option value="1">Married</option>
+                            <option value="0">Unmarried</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Dependents</label>
+                        <select name="Dependents" required>
+                            <option value="">Select Dependents</option>
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3+</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Education</label>
+                        <select name="Education" required>
+                            <option value="">Select Education</option>
+                            <option value="1">Graduate</option>
+                            <option value="0">Not Graduate</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Self Employed</label>
+                        <select name="Self_Employed" required>
+                            <option value="">Select Option</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Applicant Income</label>
+                        <input type="number" name="ApplicantIncome"
+                               placeholder="Enter applicant income" min="0" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Coapplicant Income</label>
+                        <input type="number" name="CoapplicantIncome"
+                               placeholder="Enter coapplicant income" min="0" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Loan Amount</label>
+                        <input type="number" name="LoanAmount"
+                               placeholder="Enter loan amount" min="0" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Loan Term (Months)</label>
+                        <input type="number" name="Loan_Amount_Term"
+                               placeholder="Example: 360" min="1" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Credit History</label>
+                        <select name="Credit_History" required>
+                            <option value="">Select Credit History</option>
+                            <option value="1">Available</option>
+                            <option value="0">Not Available</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Property Area</label>
+                        <select name="Property_Area" required>
+                            <option value="">Select Property Area</option>
+                            <option value="0,0">Rural</option>
+                            <option value="1,0">Semiurban</option>
+                            <option value="0,1">Urban</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit">Predict Loan Status →</button>
+
+            </form>
+
+            {% if prediction %}
+            <div class="result">
+                <h3>Prediction Result</h3>
+                <p>{{ prediction }}</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+        <footer>
+            <p>Loan Approval Prediction System | Machine Learning Project</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
